@@ -1,0 +1,201 @@
+/* Reset ringan */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color: #1f2937;
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container helper */
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #ffffff;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* Left & right menu */
+.nav-left, .nav-right {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.nav-left a, .nav-right a {
+    color: #111827;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 17px;
+    padding: 6px 4px;
+    transition: color .15s ease, transform .08s ease;
+}
+
+.nav-left a:hover, .nav-right a:hover {
+    color: #b91c1c; /* merah Telkom */
+    transform: translateY(-1px);
+}
+
+/* Logo di tengah */
+.nav-logo img {
+    width: 220px; /* lebih besar */
+    height: auto;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.nav-logo img:hover {
+    transform: scale(1.05);
+}
+
+/* Konten turun di bawah navbar */
+main { padding-top: 100px; }
+
+/* HERO (beranda) */
+.hero {
+    background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0));
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 60px 0;
+}
+
+.hero-inner {
+    max-width: 900px;
+    margin-left: 100px;
+    padding: 20px;
+}
+
+@media (min-width: 1024px) {
+    .hero-inner {
+        margin-left: 140px;
+    }
+}
+
+/* Animasi fade-slide */
+@keyframes fadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero Title + animasi */
+.hero-title {
+    font-size: 64px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 18px;
+    animation: fadeSlideUp 1s ease-out forwards;
+}
+
+@media (min-width: 768px) {
+    .hero-title { font-size: 88px; }
+}
+
+.accent {
+    color: #b91c1c; /* merah Telkom */
+}
+
+/* Animasi muncul bertahap untuk teks tambahan */
+.hero-sub {
+    margin-top: 12px;
+    color: #4b5563;
+    font-size: 20px;
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeSlideUp 1.2s ease-out forwards;
+    animation-delay: 0.3s;
+}
+
+.hero-quote {
+    margin-top: 24px;
+    color: #111827;
+    font-weight: 600;
+    font-size: 16px;
+    opacity: 0;
+    animation: fadeSlideUp 1.2s ease-out forwards;
+    animation-delay: 0.6s;
+}
+
+/* Pages */
+.page {
+    padding: 36px 0;
+    max-width: 900px;
+}
+
+.page-title {
+    font-size: 28px;
+    color: #b91c1c;
+    margin-bottom: 14px;
+}
+
+.lead {
+    color: #374151;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.program-list, .alumni-list {
+    margin-top: 12px;
+    color: #374151;
+    line-height: 1.6;
+}
+
+/* Footer */
+.site-footer {
+    margin-top: 80px;
+    padding: 22px 0;
+    background: #f3f4f6;
+    color: #6b7280;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Responsif kecil */
+@media (max-width: 640px) {
+    .nav-left, .nav-right {
+        gap: 12px;
+    }
+    .nav-left a, .nav-right a {
+        font-size: 14px;
+    }
+    .nav-logo img {
+        width: 120px;
+    }
+    .hero-title {
+        font-size: 32px;
+    }
+}
